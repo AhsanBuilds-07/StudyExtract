@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyExtract</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <header class="popup-header">
+        <div class="brand">
+          <img src="../../assets/icons/icon32.png" alt="StudyExtract logo" class="brand-icon" width="28" height="28" />
+          <div>
+            <h1 class="brand-title">StudyExtract</h1>
+            <p class="brand-tagline">Read smarter. Extract easier. Study better.</p>
+          </div>
+        </div>
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle light or dark theme"
+          title="Toggle theme"
+        >
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2m-4.34-5.66 1.41-1.41M4.93 19.07l1.41-1.41" />
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="popup-main">
+        <section class="card tab-card" aria-labelledby="tabStatusHeading">
+          <div class="tab-card-head">
+            <span class="badge" id="tabStatusBadge">Workspace Ready</span>
+          </div>
+          <h2 id="tabStatusHeading" class="card-title">Local PDF Extraction &amp; OCR</h2>
+          <p id="tabStatusDesc" class="card-desc">
+            Open the StudyExtract workspace to upload a PDF from your computer, extract readable text, or run authorized OCR.
+          </p>
+
+          <button id="importTabPdfBtn" type="button" class="btn btn-secondary btn-full" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span>Import Current Tab PDF</span>
+          </button>
+        </section>
+
+        <button id="openWorkspaceBtn" type="button" class="btn btn-primary btn-full">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" x2="8" y1="13" y2="13" />
+            <line x1="16" x2="8" y1="17" y2="17" />
+          </svg>
+          <span>Open StudyExtract Workspace</span>
+        </button>
+      </main>
+
+      <footer class="popup-footer">
+        <span class="privacy-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          100% local processing &bull; No server uploads
+        </span>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

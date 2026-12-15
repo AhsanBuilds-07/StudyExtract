@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyExtract — Workspace</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand">
+            <img src="../../assets/icons/icon32.png" alt="StudyExtract logo" class="brand-logo" width="30" height="30" />
+            <div class="brand-text">
+              <span class="brand-name">StudyExtract</span>
+              <span class="brand-tagline">Read smarter. Extract easier. Study better.</span>
+            </div>
+          </div>
+
+          <div id="docMetaPill" class="doc-meta-pill" hidden>
+            <span class="doc-file-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </span>
+            <span id="docFileName" class="doc-filename" title=""></span>
+            <span id="docPageCountBadge" class="pill-badge">0 pages</span>
+            <span id="docPermissionBadge" class="pill-badge pill-badge--ok">Extraction Permitted</span>
+            <button id="replacePdfBtn" type="button" class="btn-link" title="Choose a different PDF">Replace</button>
+            <button id="removePdfBtn" type="button" class="btn-link btn-link--danger" title="Remove current PDF and clear session memory">Remove</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="local-pill" title="All PDF and OCR processing runs locally in your browser">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Local Only
+          </span>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2m-4.34-5.66 1.41-1.41M4.93 19.07l1.41-1.41" />
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button id="openSettingsBtn" type="button" class="icon-btn" aria-label="Open settings and privacy options" title="Settings &amp; Privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hidden File Inputs -->
+      <input id="fileInput" type="file" accept=".pdf,application/pdf" class="sr-only" />
+      <input id="customLangInput" type="file" accept=".traineddata,.gz" class="sr-only" />
+
+      <!-- Import / Empty State -->
+      <main id="importView" class="import-view">
+        <div class="import-container">
+          <div id="tabImportNotice" class="banner banner--info" hidden>
+            <div class="banner-body">
+              <strong id="tabImportTitle">Tab PDF Import</strong>
+              <p id="tabImportMessage"></p>
+            </div>
+            <button id="dismissTabNoticeBtn" type="button" class="icon-btn icon-btn--sm" aria-label="Dismiss notice">&times;</button>
+          </div>
+
+          <section id="dropZone" class="dropzone-card" tabindex="0" role="region" aria-label="Upload PDF file">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="m9 15 3-3 3 3" />
+              </svg>
+            </div>
+            <h1 class="dropzone-title">Upload your study PDF</h1>
+            <p class="dropzone-subtitle">
+              Drag and drop a PDF file here, or select a document from your computer.
+            </p>
+            <div class="dropzone-actions">
+              <button id="chooseFileBtn" type="button" class="btn btn-primary btn-lg">
+                Choose PDF File
+              </button>
+            </div>
+            <p class="dropzone-hint">
+              Works with text-based PDFs and scanned lecture notes (via user-confirmed local OCR).
+            </p>
+          </section>
+
+          <section class="info-grid" aria-label="Privacy and usage guidelines">
+            <article class="info-card">
+              <h2>100% Local Processing</h2>
+              <p>Your PDFs never leave your device. Text extraction and OCR run offline inside your browser and clear when you close or remove the file.</p>
+            </article>
+            <article class="info-card">
+              <h2>Respects Permissions</h2>
+              <p>StudyExtract respects PDF passwords, encryption, and document-owner copying restrictions, and never bypasses DRM or access controls.</p>
+            </article>
+            <article class="info-card">
+              <h2>Authorized OCR Only</h2>
+              <p>Pages without a text layer are detected automatically, and OCR runs only after your confirmation for documents you are authorized to extract.</p>
+            </article>
+          </section>
+        </div>
+      </main>
+
+      <!-- Active PDF Workspace -->
+      <main id="workspaceView" class="workspace-view" hidden>
+        <!-- Left Column: PDF Preview & Page Navigation -->
+        <section class="panel panel-viewer" aria-label="PDF document preview and page navigation">
+          <div class="panel-toolbar">
+            <div class="nav-group" role="group" aria-label="Page navigation">
+              <button id="prevPageBtn" type="button" class="btn btn-icon" aria-label="Previous page" title="Previous page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <label for="pageNumberInput" class="sr-only">Page number</label>
+              <div class="page-jump">
+                <input id="pageNumberInput" type="number" min="1" value="1" class="page-input" />
+                <span id="totalPagesLabel" class="page-total">/ 1</span>
+              </div>
+              <button id="nextPageBtn" type="button" class="btn btn-icon" aria-label="Next page" title="Next page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="zoom-group" role="group" aria-label="Zoom controls">
+              <button id="zoomOutBtn" type="button" class="btn btn-icon" aria-label="Zoom out" title="Zoom out">&minus;</button>
+              <span id="zoomLevelLabel" class="zoom-label">100%</span>
+              <button id="zoomInBtn" type="button" class="btn btn-icon" aria-label="Zoom in" title="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="page-status-strip">
+            <span id="currentPageStatusBadge" class="status-chip status-chip--idle">Not extracted yet</span>
+            <span id="pageSelectionSummary" class="selection-summary">0 pages selected</span>
+          </div>
+
+          <div id="pdfCanvasContainer" class="canvas-stage">
+            <div id="canvasSpinner" class="spinner-overlay" hidden>
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Rendering page...</span>
+            </div>
+            <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+          </div>
+
+          <!-- Page Selection Strip -->
+          <div class="page-selector-box">
+            <div class="page-selector-header">
+              <span class="selector-title">Pages</span>
+              <div class="selector-actions">
+                <button id="selectAllPagesBtn" type="button" class="btn-chip">Select All</button>
+                <button id="selectScannedPagesBtn" type="button" class="btn-chip">Select Scanned</button>
+                <button id="clearPageSelectionBtn" type="button" class="btn-chip">Clear</button>
+              </div>
+            </div>
+            <div id="pageList" class="page-list" role="list"></div>
+          </div>
+        </section>
+
+        <!-- Right Column: Extraction, OCR, Search, Copy & Export -->
+        <section class="panel panel-extractor" aria-label="Extracted text and tools">
+          <!-- Extraction & View Controls -->
+          <div class="panel-toolbar panel-toolbar--wrap">
+            <div class="segmented" role="tablist" aria-label="Extracted text view mode">
+              <button id="viewCurrentPageBtn" type="button" role="tab" aria-selected="true" class="seg-btn is-active">Current Page</button>
+              <button id="viewAllPagesBtn" type="button" role="tab" aria-selected="false" class="seg-btn">All Extracted</button>
+            </div>
+
+            <div class="extract-actions">
+              <button id="extractCurrentBtn" type="button" class="btn btn-secondary btn-sm">Extract Page</button>
+              <button id="extractSelectedBtn" type="button" class="btn btn-secondary btn-sm">Extract Selected</button>
+              <button id="extractAllBtn" type="button" class="btn btn-primary btn-sm">Extract All Pages</button>
+            </div>
+          </div>
+
+          <!-- Search Toolbar -->
+          <div class="search-bar" role="search" aria-label="Search extracted text">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input id="searchInput" type="search" class="search-input" placeholder="Search extracted text..." aria-label="Search extracted text" />
+              <span id="searchMatchCount" class="search-count" aria-live="polite"></span>
+            </div>
+            <div class="search-nav">
+              <button id="prevMatchBtn" type="button" class="btn btn-icon btn-sm" aria-label="Previous search match" title="Previous match" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <button id="nextMatchBtn" type="button" class="btn btn-icon btn-sm" aria-label="Next search match" title="Next match" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button id="clearSearchBtn" type="button" class="btn btn-secondary btn-sm" hidden>Clear</button>
+            </div>
+          </div>
+
+          <!-- OCR Bar -->
+          <div id="ocrControlsBar" class="ocr-bar">
+            <div class="ocr-bar-row">
+              <div class="ocr-lang-group">
+                <label for="ocrLanguageSelect" class="ocr-label">OCR Language:</label>
+                <select id="ocrLanguageSelect" class="select-sm"></select>
+                <button id="loadCustomLangBtn" type="button" class="btn-chip" hidden title="Load a local .traineddata or .traineddata.gz file">Load .traineddata</button>
+              </div>
+              <div class="ocr-action-group">
+                <button id="ocrCurrentBtn" type="button" class="btn btn-secondary btn-sm">OCR Current Page</button>
+                <button id="ocrSelectedBtn" type="button" class="btn btn-secondary btn-sm">OCR Selected</button>
+              </div>
+            </div>
+
+            <div id="ocrProgressPanel" class="ocr-progress" hidden>
+              <div class="ocr-progress-head">
+                <span id="ocrProgressLabel" class="ocr-progress-text">Preparing OCR...</span>
+                <div class="ocr-progress-right">
+                  <span id="ocrProgressPercent" class="ocr-percent">0%</span>
+                  <button id="cancelOcrBtn" type="button" class="btn-link btn-link--danger">Cancel</button>
+                </div>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ocrProgressBar">
+                <div id="ocrProgressFill" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contextual Banners -->
+          <div id="restrictedBanner" class="banner banner--danger" hidden>
+            <div class="banner-body">
+              <strong>Extraction Restricted by Document Permissions</strong>
+              <p>This PDF does not permit content copying or extraction. StudyExtract respects document-owner permissions and will not bypass access controls.</p>
+            </div>
+          </div>
+
+          <div id="noTextBanner" class="banner banner--warn" hidden>
+            <div class="banner-body">
+              <strong>No usable text layer detected on <span id="noTextPageLabel">this page</span></strong>
+              <p>This page appears to be scanned or image-based. If you are authorized to extract its text, you can run local OCR.</p>
+            </div>
+            <button id="bannerRunOcrBtn" type="button" class="btn btn-primary btn-sm">Run OCR on Page</button>
+          </div>
+
+          <!-- Extracted Text Viewer -->
+          <div class="text-viewer-wrap">
+            <div id="extractedTextEmpty" class="text-empty-state">
+              <p class="text-empty-title">Ready to extract</p>
+              <p class="text-empty-desc">Click <strong>Extract Page</strong> or <strong>Extract All Pages</strong> above to read the PDF text layer.</p>
+            </div>
+            <div id="extractedTextContent" class="extracted-text-content" tabindex="0" aria-label="Extracted text output" hidden></div>
+          </div>
+
+          <!-- Copy & Export Footer -->
+          <div class="export-footer">
+            <div class="export-group">
+              <button id="copyPageBtn" type="button" class="btn btn-secondary btn-sm" disabled>Copy Page</button>
+              <button id="copySelectionBtn" type="button" class="btn btn-secondary btn-sm" disabled>Copy Selection</button>
+              <button id="copyAllBtn" type="button" class="btn btn-secondary btn-sm" disabled>Copy All</button>
+            </div>
+            <div class="export-group">
+              <button id="exportTxtBtn" type="button" class="btn btn-primary btn-sm" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                Export .TXT
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="passwordModalTitle">Password-Protected PDF</h2>
+          <button id="closePasswordModalBtn" type="button" class="icon-btn icon-btn--sm" aria-label="Close">&times;</button>
+        </div>
+        <form id="passwordForm" class="modal-body">
+          <p class="modal-desc">
+            This document requires a password to open. StudyExtract does not bypass PDF encryption or passwords. If you are authorized to open this document, enter its password below.
+          </p>
+          <p id="passwordErrorMsg" class="field-error" hidden></p>
+          <label for="pdfPasswordInput" class="field-label">Document Password</label>
+          <input id="pdfPasswordInput" type="password" class="text-input" autocomplete="off" required />
+          <div class="modal-footer">
+            <button id="cancelPasswordBtn" type="button" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Unlock Document</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- OCR Confirmation Modal -->
+    <div id="ocrConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ocrConfirmTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="ocrConfirmTitle">Confirm Authorized Local OCR</h2>
+          <button id="closeOcrConfirmBtn" type="button" class="icon-btn icon-btn--sm" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="ocrConfirmSummary" class="modal-desc"></p>
+          <p class="modal-desc">
+            OCR runs 100% locally in your browser using Tesseract.js. Only process documents and study materials that you are authorized to extract.
+          </p>
+          <label class="checkbox-row">
+            <input id="ocrSkipSessionConfirm" type="checkbox" />
+            <span>Do not ask again during this document session</span>
+          </label>
+          <div class="modal-footer">
+            <button id="cancelOcrConfirmBtn" type="button" class="btn btn-secondary">Cancel</button>
+            <button id="proceedOcrConfirmBtn" type="button" class="btn btn-primary">Start Local OCR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings & Privacy Modal -->
+    <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="settingsModalTitle">Settings &amp; Privacy</h2>
+          <button id="closeSettingsBtn" type="button" class="icon-btn icon-btn--sm" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body settings-list">
+          <div class="setting-item">
+            <div>
+              <strong>Appearance Theme</strong>
+              <p class="setting-desc">Switch between light and dark workspace themes.</p>
+            </div>
+            <select id="settingThemeSelect" class="select-sm">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          <label class="setting-item setting-toggle">
+            <div>
+              <strong>Preserve Paragraph Spacing</strong>
+              <p class="setting-desc">Reconstruct paragraph breaks from PDF line positions.</p>
+            </div>
+            <input id="settingPreserveParagraphs" type="checkbox" />
+          </label>
+
+          <label class="setting-item setting-toggle">
+            <div>
+              <strong>Include Page Headers on Copy All / Export</strong>
+              <p class="setting-desc">Insert clean page markers (e.g., Page 1) between pages.</p>
+            </div>
+            <input id="settingIncludeHeaders" type="checkbox" />
+          </label>
+
+          <label class="setting-item setting-toggle">
+            <div>
+              <strong>Confirm Before Running OCR</strong>
+              <p class="setting-desc">Prompt for authorization confirmation before starting OCR.</p>
+            </div>
+            <input id="settingConfirmOcr" type="checkbox" />
+          </label>
+
+          <div class="setting-privacy-box">
+            <strong>Privacy Guarantee</strong>
+            <p>StudyExtract processes all files locally in memory. No document bytes, images, or extracted text are uploaded or stored permanently.</p>
+            <button id="clearSessionBtn" type="button" class="btn btn-secondary btn-sm">Clear Workspace &amp; Session Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <script type="module" src="workspace.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "studyextract",
+  "version": "1.0.0",
+  "description": "StudyExtract — Local-first Chrome Extension (Manifest V3) for authorized PDF text extraction and OCR for students.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-vendor": "node scripts/sync-vendor.mjs",
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "generate-fixtures": "node scripts/generate-fixtures.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "test": "npm run test:unit && npm run generate-fixtures && npm run test:e2e"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "tesseract.js": "^6.0.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.50.1"
+  }
+}

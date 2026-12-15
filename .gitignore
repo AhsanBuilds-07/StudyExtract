@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+npm-debug.log*
+
+# Test outputs & temporary artifacts
+test-results/
+tests/fixtures/*.pdf
+!tests/fixtures/.gitkeep
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
