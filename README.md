@@ -13,7 +13,8 @@ StudyExtract is a local-first Chrome Extension (Manifest V3) built for universit
 - **Scanned Page Detection & Authorized OCR:** Automatically identifies pages with no usable text layer and runs **Tesseract.js** offline in WebAssembly—only after explicit user confirmation.
 - **Compliance & Permission Respect:** Never bypasses PDF passwords, encryption, DRM, or document-owner copying restrictions (`PermissionFlag.COPY`).
 - **Study-Ready Navigation & Search:** Navigate page by page, jump to specific pages, select subsets of pages, search across extracted content with highlighted matches, and jump between results.
-- **Clean Copy & Export:** Copy the current page, highlighted text selection, or all extracted pages, or export as a UTF-8 `.txt` file using the Chrome Downloads API.
+- **Clean Copy & Export:** Copy the current page, highlighted text selection, or all extracted pages, or export as a UTF-8 `.txt` or Markdown (`.md`) file using the Chrome Downloads API.
+- **Word Stats & Keyboard Shortcuts:** Live word/character count in the export bar plus keyboard shortcuts (`ArrowLeft`/`ArrowRight`, `Ctrl+F`, `Ctrl+Shift+C`, `?`).
 - **Light & Dark Themes:** Minimal, distraction-free interface styled in deep forest green and neutral tones.
 
 ---
@@ -67,12 +68,9 @@ Quick start:
 
 ---
 
-## Screenshots
+## Screenshots & Walkthrough Video
 
-> Add screenshots of the popup and workspace (Light & Dark themes) here after capturing on your target OS:
-> - `docs/screenshots/popup-light.png`
-> - `docs/screenshots/workspace-light.png`
-> - `docs/screenshots/workspace-dark.png`
+- Installation & Deployment Walkthrough Video: [studyextract-installation-guide.webm](docs/studyextract-installation-guide.webm)
 
 ---
 
@@ -90,8 +88,6 @@ Quick start:
 
 - Optional downloadable/bundled language packs for **Hindi (`hin`)** and **Gujarati (`guj`)** alongside English.
 - Multi-column reading-order heuristics for two-column research papers.
-- Markdown (`.md`) study note export option.
-- Keyboard shortcuts overlay inside the workspace.
 
 ---
 

@@ -2,6 +2,17 @@
 
 All notable changes to **StudyExtract** will be documented in this file.
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- **Markdown (`.md`) Export:** Added `buildMarkdownText`, `downloadMarkdownFile`, and an **Export .MD** action alongside `.TXT` export.
+- **Word & Character Count Stats:** Added `computeTextStats` and live word/character counts in the workspace export bar.
+- **Keyboard Shortcuts & Modal:** Added `?` help modal, `ArrowLeft`/`ArrowRight` page navigation, `Ctrl/Cmd + Shift + C` page copy, and `Escape` modal dismissal.
+- **Walkthrough Video:** Added recorded installation and deployment guide at `docs/studyextract-installation-guide.webm`.
+
+### Fixed
+- **Laptop Viewport Fit:** Improved CSS Grid row sizing (`grid-template-rows: minmax(0, 1fr)`) and relaxed panel min-heights so the page selector and export footer remain visible on 1280×720 screens.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

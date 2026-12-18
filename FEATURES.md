@@ -22,7 +22,9 @@
 - **Copy Page:** Copies the active page's extracted text to the clipboard.
 - **Copy Selection:** Copies any text range highlighted inside the extracted text viewer.
 - **Copy All:** Combines all extracted pages (with optional `--- Page N ---` headers) and copies to the clipboard.
-- **Export `.TXT`:** Downloads a clean UTF-8 `.txt` study file via the Chrome Downloads API.
+- **Export `.TXT` & `.MD`:** Downloads clean UTF-8 `.txt` or structured Markdown (`.md`) study notes via the Chrome Downloads API.
+- **Word & Character Stats:** Displays live word and character counts for the active page or combined document.
+- **Keyboard Shortcuts:** Supports `ArrowLeft`/`ArrowRight` page stepping, `Ctrl/Cmd + F` search, `Ctrl/Cmd + Shift + C` copy current page, and `?` for the shortcuts reference modal.
 - **Visual Feedback:** Displays accessible toast notifications confirming copy and export actions.
 
 ## Feature E: Page Navigation
