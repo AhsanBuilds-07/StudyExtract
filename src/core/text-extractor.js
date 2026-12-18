@@ -164,6 +164,23 @@ export function formatTextItems(items, options = {}) {
 }
 
 /**
+ * Computes word and non-whitespace/total character statistics for extracted text.
+ * @param {string} text
+ * @returns {{ words: number, chars: number }}
+ */
+export function computeTextStats(text) {
+  if (!text || typeof text !== 'string') {
+    return { words: 0, chars: 0 };
+  }
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return { words: 0, chars: 0 };
+  }
+  const words = trimmed.split(/\s+/).length;
+  return { words, chars: trimmed.length };
+}
+
+/**
  * Extracts text from a single page of a PdfEngine instance.
  * @param {import('./pdf-engine.js').PdfEngine} pdfEngine
  * @param {number} pageNumber
