@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatTextItems } from '../../src/core/text-extractor.js';
+import { computeTextStats, formatTextItems } from '../../src/core/text-extractor.js';
 import { findMatches } from '../../src/core/search.js';
-import { buildCombinedText, buildExportFileName } from '../../src/core/exporter.js';
+import { buildCombinedText, buildExportFileName, buildMarkdownText } from '../../src/core/exporter.js';
 import { OcrLanguageRegistry } from '../../src/core/ocr-languages.js';
 import { hasPdfHeader, evaluateExtractionPermission } from '../../src/core/pdf-engine.js';
 import { StudyExtractError, toUserFriendlyMessage } from '../../src/core/errors.js';
@@ -47,17 +47,25 @@ test('findMatches finds literal case-insensitive matches safely', () => {
   assert.deepEqual(findMatches(text, ''), []);
 });
 
-test('buildCombinedText and buildExportFileName format study output cleanly', () => {
-  const combined = buildCombinedText(
-    [
-      { pageNumber: 1, text: 'Page one notes' },
-      { pageNumber: 2, text: '' },
-      { pageNumber: 3, text: 'Page three notes' },
-    ],
-    { includePageHeaders: true }
-  );
+test('buildCombinedText, buildMarkdownText, and buildExportFileName format study output cleanly', () => {
+  const pages = [
+    { pageNumber: 1, text: 'Page one notes', status: 'extracted' },
+    { pageNumber: 2, text: '', status: 'no-text' },
+    { pageNumber: 3, text: 'Page three notes', status: 'ocr' },
+  ];
+  const combined = buildCombinedText(pages, { includePageHeaders: true });
   assert.equal(combined, '--- Page 1 ---\n\nPage one notes\n\n--- Page 3 ---\n\nPage three notes');
   assert.equal(buildExportFileName('Lecture 04: Biology.pdf'), 'Lecture 04_ Biology-extracted.txt');
+  assert.equal(buildExportFileName('Lecture 04: Biology.pdf', 'md'), 'Lecture 04_ Biology-extracted.md');
+
+  const md = buildMarkdownText(pages, 'Lecture 04.pdf', { includePageHeaders: true });
+  assert.match(md, /^# Lecture 04\n\n## Page 1\n\nPage one notes\n\n---\n\n## Page 3 \(OCR\)\n\nPage three notes\n$/);
+});
+
+test('computeTextStats counts words and characters accurately', () => {
+  assert.deepEqual(computeTextStats(''), { words: 0, chars: 0 });
+  assert.deepEqual(computeTextStats('   \n  '), { words: 0, chars: 0 });
+  assert.deepEqual(computeTextStats('Study smarter today.'), { words: 3, chars: 20 });
 });
 
 test('OcrLanguageRegistry supports bundled English and custom local Hindi/Gujarati data', () => {

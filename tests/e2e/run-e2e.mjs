@@ -251,6 +251,46 @@ async function runTests() {
     assert.equal(copiedSel, 'Eigenvalues');
     console.log('✔ [7] Copy Page, Copy Selection, and Copy All verified against real clipboard');
 
+    // Verify word/char stats pill & Markdown (.md) export alongside TXT download
+    const statsText = (await workspacePage.textContent('#textStatsLabel')) || '';
+    assert.match(statsText, /\d+\s+words?\s+•\s+\d+\s+chars/i, 'Word and character stats should be visible');
+
+    await clearToasts(workspacePage);
+    await workspacePage.click('#exportMdBtn');
+    await waitForToast(workspacePage, /Exported "multipage-5-extracted\.md"/i);
+    const mdRecords = await workspacePage.evaluate(
+      () =>
+        new Promise((resolve) => {
+          chrome.downloads.search({ limit: 5, orderBy: ['-startTime'] }, (items) => resolve(items));
+        })
+    );
+    const completedMd = mdRecords.find(
+      (d) => d.state === 'complete' && d.mime === 'text/markdown' && d.fileSize > 0
+    );
+    assert.ok(completedMd, 'Chrome Downloads API should complete text/markdown download');
+    const downloadedMd = await fs.readFile(completedMd.filename, 'utf8');
+    assert.ok(downloadedMd.includes('# multipage-5') && downloadedMd.includes('## Page 1'));
+    console.log('✔ [Export] Markdown (.md) download & word/char stats verified');
+
+    // Keyboard shortcuts: '?' modal, ArrowRight / ArrowLeft page navigation
+    await workspacePage.click('#docFileName'); // ensure focus is not in an input
+    await workspacePage.keyboard.press('?');
+    await workspacePage.waitForSelector('#shortcutsModal:not([hidden])');
+    await workspacePage.keyboard.press('Escape');
+    await workspacePage.waitForSelector('#shortcutsModal[hidden]', { state: 'attached' });
+    const pageBeforeKey = Number(await workspacePage.inputValue('#pageNumberInput'));
+    await workspacePage.keyboard.press('ArrowRight');
+    await workspacePage.waitForFunction(
+      (prev) => Number(document.querySelector('#pageNumberInput')?.value) === prev + 1,
+      pageBeforeKey
+    );
+    await workspacePage.keyboard.press('ArrowLeft');
+    await workspacePage.waitForFunction(
+      (prev) => Number(document.querySelector('#pageNumberInput')?.value) === prev,
+      pageBeforeKey
+    );
+    console.log('✔ [Shortcuts] Keyboard shortcuts (?, Escape, ArrowLeft/ArrowRight) verified');
+
     // TXT Download via Chrome Downloads API
     await clearToasts(workspacePage);
     await workspacePage.click('#exportTxtBtn');

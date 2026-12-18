@@ -54,6 +54,14 @@
             </svg>
           </button>
 
+          <button id="openShortcutsBtn" type="button" class="icon-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" />
+            </svg>
+          </button>
+
           <button id="openSettingsBtn" type="button" class="icon-btn" aria-label="Open settings and privacy options" title="Settings &amp; Privacy">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3" />
@@ -269,6 +277,8 @@
               <button id="copyAllBtn" type="button" class="btn btn-secondary btn-sm" disabled>Copy All</button>
             </div>
             <div class="export-group">
+              <span id="textStatsLabel" class="export-stats" hidden>0 words</span>
+              <button id="exportMdBtn" type="button" class="btn btn-secondary btn-sm" disabled>Export .MD</button>
               <button id="exportTxtBtn" type="button" class="btn btn-primary btn-sm" disabled>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -376,6 +386,38 @@
             <strong>Privacy Guarantee</strong>
             <p>StudyExtract processes all files locally in memory. No document bytes, images, or extracted text are uploaded or stored permanently.</p>
             <button id="clearSessionBtn" type="button" class="btn btn-secondary btn-sm">Clear Workspace &amp; Session Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="shortcutsModalTitle">Keyboard Shortcuts</h2>
+          <button id="closeShortcutsBtn" type="button" class="icon-btn icon-btn--sm" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row">
+            <span>Previous / Next PDF page</span>
+            <span><kbd class="kbd">&larr;</kbd> / <kbd class="kbd">&rarr;</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Search extracted text</span>
+            <span><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">F</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Next / Previous search match</span>
+            <span><kbd class="kbd">Enter</kbd> / <kbd class="kbd">Shift+Enter</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Copy current page text</span>
+            <span><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Shift</kbd> + <kbd class="kbd">C</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Open shortcuts help</span>
+            <span><kbd class="kbd">?</kbd></span>
           </div>
         </div>
       </div>

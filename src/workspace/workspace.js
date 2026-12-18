@@ -2,10 +2,16 @@ import { applyTheme, loadSettings, onSettingsChanged, saveSettings } from '../co
 import { NotificationManager } from '../core/notifications.js';
 import { toUserFriendlyMessage } from '../core/errors.js';
 import { PdfEngine } from '../core/pdf-engine.js';
-import { extractPageText } from '../core/text-extractor.js';
+import { computeTextStats, extractPageText } from '../core/text-extractor.js';
 import { OcrLanguageRegistry } from '../core/ocr-languages.js';
 import { OcrEngine } from '../core/ocr-engine.js';
-import { buildCombinedText, copyTextToClipboard, downloadTextFile } from '../core/exporter.js';
+import {
+  buildCombinedText,
+  buildMarkdownText,
+  copyTextToClipboard,
+  downloadMarkdownFile,
+  downloadTextFile,
+} from '../core/exporter.js';
 import { appendHighlightedText } from '../core/search.js';
 
 // Core Services
@@ -38,6 +44,7 @@ const els = {
   themeToggleBtn: document.getElementById('themeToggleBtn'),
   themeIconSun: document.getElementById('themeIconSun'),
   themeIconMoon: document.getElementById('themeIconMoon'),
+  openShortcutsBtn: document.getElementById('openShortcutsBtn'),
   openSettingsBtn: document.getElementById('openSettingsBtn'),
 
   prevPageBtn: document.getElementById('prevPageBtn'),
@@ -92,6 +99,8 @@ const els = {
   copyPageBtn: document.getElementById('copyPageBtn'),
   copySelectionBtn: document.getElementById('copySelectionBtn'),
   copyAllBtn: document.getElementById('copyAllBtn'),
+  textStatsLabel: document.getElementById('textStatsLabel'),
+  exportMdBtn: document.getElementById('exportMdBtn'),
   exportTxtBtn: document.getElementById('exportTxtBtn'),
 
   // Modals
@@ -116,6 +125,9 @@ const els = {
   settingIncludeHeaders: document.getElementById('settingIncludeHeaders'),
   settingConfirmOcr: document.getElementById('settingConfirmOcr'),
   clearSessionBtn: document.getElementById('clearSessionBtn'),
+
+  shortcutsModal: document.getElementById('shortcutsModal'),
+  closeShortcutsBtn: document.getElementById('closeShortcutsBtn'),
 };
 
 // Workspace State
@@ -467,7 +479,20 @@ function updateActionButtons() {
   els.copyPageBtn.disabled = !currentPageText.trim();
   els.copySelectionBtn.disabled = !hasVisibleText;
   els.copyAllBtn.disabled = !hasAnyExtractedText;
+  els.exportMdBtn.disabled = !hasAnyExtractedText;
   els.exportTxtBtn.disabled = !hasAnyExtractedText;
+
+  const visibleText =
+    state.viewMode === 'current'
+      ? currentPageText
+      : buildCombinedText(state.pages, { includePageHeaders: false });
+  const stats = computeTextStats(visibleText);
+  if (stats.words > 0) {
+    els.textStatsLabel.textContent = `${stats.words} ${stats.words === 1 ? 'word' : 'words'} • ${stats.chars} chars`;
+    els.textStatsLabel.hidden = false;
+  } else {
+    els.textStatsLabel.hidden = true;
+  }
 }
 
 function renderExtractedText() {
@@ -819,6 +844,18 @@ async function handleExportTxt() {
   }
 }
 
+async function handleExportMd() {
+  const markdown = buildMarkdownText(state.pages, state.fileName, {
+    includePageHeaders: state.settings.includePageHeaders,
+  });
+  try {
+    const res = await downloadMarkdownFile(markdown, state.fileName);
+    notifications.success(`Exported "${res.filename}".`);
+  } catch (err) {
+    notifications.error(toUserFriendlyMessage(err));
+  }
+}
+
 async function checkPendingTabImport() {
   try {
     if (!chrome?.storage?.session) return;
@@ -987,12 +1024,45 @@ function wireEvents() {
     renderExtractedText();
   });
 
-  // Ctrl/Cmd+F opens in-app search when workspace is active
+  // Workspace keyboard shortcuts
   window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && !els.workspaceView.hidden) {
+    const tag = (e.target?.tagName || '').toLowerCase();
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+    if (e.key === 'Escape') {
+      els.shortcutsModal.hidden = true;
+      els.settingsModal.hidden = true;
+      return;
+    }
+
+    if (els.workspaceView.hidden) return;
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
       els.searchInput.focus();
       els.searchInput.select();
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+      if (!els.copyPageBtn.disabled) {
+        e.preventDefault();
+        handleCopyPage();
+      }
+      return;
+    }
+
+    if (isTyping) return;
+
+    if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+      e.preventDefault();
+      els.shortcutsModal.hidden = !els.shortcutsModal.hidden;
+    } else if (e.key === 'ArrowLeft' && state.currentPage > 1) {
+      e.preventDefault();
+      goToPage(state.currentPage - 1);
+    } else if (e.key === 'ArrowRight' && state.currentPage < state.numPages) {
+      e.preventDefault();
+      goToPage(state.currentPage + 1);
     }
   });
 
@@ -1068,7 +1138,16 @@ function wireEvents() {
   els.copyPageBtn.addEventListener('click', handleCopyPage);
   els.copySelectionBtn.addEventListener('click', handleCopySelection);
   els.copyAllBtn.addEventListener('click', handleCopyAll);
+  els.exportMdBtn.addEventListener('click', handleExportMd);
   els.exportTxtBtn.addEventListener('click', handleExportTxt);
+
+  // Shortcuts Modal
+  els.openShortcutsBtn.addEventListener('click', () => {
+    els.shortcutsModal.hidden = false;
+  });
+  els.closeShortcutsBtn.addEventListener('click', () => {
+    els.shortcutsModal.hidden = true;
+  });
 
   // Theme & Settings
   els.themeToggleBtn.addEventListener('click', async () => {
